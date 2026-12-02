@@ -13,5 +13,19 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Remember The Milk integration, created from the Gladys JavaScript template.
+- Remember The Milk account link from the Configuration screen: API key, shared secret and a "Connect" button (desktop authorization, write permission only).
+- Account device with the incomplete, due today and overdue task counters and the name of the next task, refreshed on a configurable interval.
+- Scene triggers "Task added", "Task completed" and "Task due", filterable by account, list and priority.
+- Scene actions "Add a task" (Smart Add syntax, optional identifier to rename or complete it later), "Complete a task" and "Refresh the tasks".
+- "Remember The Milk" dashboard widget: counters, next tasks, "Add a task" form and "Refresh" button.
+- "Test the connection" action, user documentation and manifest texts in English, French, German and Spanish.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked at its latest version, 0.16.1 (no update needed).
+
+### Removed
+
+- The template examples: demo devices, Open-Meteo weather station, `identify` action, `motion_detected` trigger, `identify_device` scene action and `demo_status` widget.
 
 [Unreleased]: https://github.com/prohand/gladys-remember-the-milk/commits/main

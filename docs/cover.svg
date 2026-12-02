@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a6cd6"/>
+      <stop offset="1" stop-color="#0450a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- soft background circles -->
+  <circle cx="700" cy="70" r="140" fill="#ffffff" opacity="0.06"/>
+  <circle cx="80" cy="480" r="120" fill="#ffffff" opacity="0.06"/>
+
+  <!-- task card -->
+  <g transform="translate(110 92)">
+    <rect x="0" y="0" width="300" height="230" rx="22" fill="#ffffff"/>
+    <rect x="0" y="0" width="300" height="46" rx="22" fill="#e9f2fc"/>
+    <rect x="0" y="24" width="300" height="22" fill="#e9f2fc"/>
+    <circle cx="28" cy="23" r="7" fill="#e4252a"/>
+    <circle cx="50" cy="23" r="7" fill="#f5a623"/>
+    <circle cx="72" cy="23" r="7" fill="#2bb673"/>
+
+    <!-- row 1: done -->
+    <rect x="26" y="70" width="30" height="30" rx="8" fill="#2bb673"/>
+    <path d="M33 85 l7 7 l11 -14" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="72" y="80" width="150" height="10" rx="5" fill="#c4cfdb"/>
+    <!-- row 2: high priority -->
+    <rect x="26" y="122" width="30" height="30" rx="8" fill="none" stroke="#0a6cd6" stroke-width="4"/>
+    <rect x="72" y="132" width="170" height="10" rx="5" fill="#33475b"/>
+    <rect x="254" y="127" width="22" height="20" rx="6" fill="#e4252a"/>
+    <!-- row 3 -->
+    <rect x="26" y="174" width="30" height="30" rx="8" fill="none" stroke="#0a6cd6" stroke-width="4"/>
+    <rect x="72" y="184" width="120" height="10" rx="5" fill="#33475b"/>
+  </g>
+
+  <!-- milk bottle -->
+  <g transform="translate(486 60)">
+    <rect x="62" y="0" width="76" height="30" rx="8" fill="#e4252a"/>
+    <path d="M72 30 h56 v34 l34 46 q8 11 8 24 v118 q0 22 -22 22 h-96 q-22 0 -22 -22 v-118 q0 -13 8 -24 l34 -46 z" fill="#ffffff"/>
+    <path d="M30 170 h140 v92 q0 22 -22 22 h-96 q-22 0 -22 -22 z" fill="#d7e8fb"/>
+    <circle cx="100" cy="226" r="34" fill="#0a6cd6"/>
+    <path d="M84 226 l11 11 l22 -26" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- title -->
+  <text x="400" y="420" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="58" font-weight="bold" fill="#ffffff">Remember The Milk</text>
+  <text x="400" y="470" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="26" fill="#d7e8fb">Tasks for Gladys Assistant</text>
+</svg>

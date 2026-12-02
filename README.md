@@ -1,8 +1,8 @@
 # Remember The Milk
 
-Tâches RTM
+Your [Remember The Milk](https://www.rememberthemilk.com) tasks in Gladys: task counters on a device, scene triggers (task added, completed, due), scene actions (add, rename and complete a task, refresh) and a dashboard widget. A port of the Home Assistant `remember_the_milk` integration.
 
-_Intégration Remember The Milk pour Gladys Assistant._
+_Vos tâches Remember The Milk dans Gladys : compteurs, déclencheurs et actions de scène, widget._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 

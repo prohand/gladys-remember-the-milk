@@ -207,10 +207,18 @@ export class RtmService {
     const client = this.newClient(null);
     const frob = await client.getFrob();
     const startedAt = Date.now();
+    let checking = false;
     this.linkTimer = setInterval(() => {
-      this.checkLink(client, frob, startedAt).catch((err) => {
-        logger.error(`Account link failed: ${err.message}`);
-      });
+      // A slow answer must not overlap the next look at the same frob.
+      if (checking) return;
+      checking = true;
+      this.checkLink(client, frob, startedAt)
+        .catch((err) => {
+          logger.error(`Account link failed: ${err.message}`);
+        })
+        .finally(() => {
+          checking = false;
+        });
     }, LINK_WATCH_INTERVAL_MS);
     return client.authUrl(frob);
   }
