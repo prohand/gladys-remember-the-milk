@@ -1,6 +1,6 @@
 {
   "name": "gladys-remember-the-milk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Remember The Milk integration for Gladys Assistant: tasks, scene triggers and actions, dashboard widget.",
   "type": "module",
