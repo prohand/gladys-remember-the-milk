@@ -3,79 +3,109 @@
   "type": "device",
   "name": "Remember The Milk",
   "description": {
-    "en": "Tâches RTM",
-    "fr": "Intégration Remember The Milk pour Gladys Assistant.",
-    "de": "Remember The Milk-Integration für Gladys Assistant.",
-    "es": "Integración de Remember The Milk para Gladys Assistant."
+    "en": "Remember The Milk tasks in Gladys: counters, due-task scenes, adding and completing tasks.",
+    "fr": "Vos tâches Remember The Milk dans Gladys : compteurs, scènes d'échéance, ajout et clôture.",
+    "de": "Remember The Milk-Aufgaben in Gladys: Zähler, Fälligkeitsszenen, Aufgaben anlegen und erledigen.",
+    "es": "Tareas de Remember The Milk en Gladys: contadores, escenas de vencimiento, crear y completar."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-remember-the-milk:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-remember-the-milk/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "1. Request a free API key from Remember The Milk (non-commercial use); you receive an API key and a shared secret. 2. Enter both below and save. 3. Click \"Connect\", approve the access on rememberthemilk.com, then come back: the account links by itself within a few seconds.",
+        "fr": "1. Demandez une clé d'API gratuite à Remember The Milk (usage non commercial) : vous recevez une clé d'API et un secret partagé. 2. Saisissez-les ci-dessous et enregistrez. 3. Cliquez sur « Connecter », autorisez l'accès sur rememberthemilk.com puis revenez : le compte se lie tout seul en quelques secondes.",
+        "de": "1. Beantragen Sie bei Remember The Milk einen kostenlosen API-Schlüssel (nicht kommerzielle Nutzung): Sie erhalten einen API-Schlüssel und ein Shared Secret. 2. Tragen Sie beide unten ein und speichern Sie. 3. Klicken Sie auf „Verbinden“, erlauben Sie den Zugriff auf rememberthemilk.com und kehren Sie zurück: Das Konto wird in wenigen Sekunden automatisch verknüpft.",
+        "es": "1. Solicite una clave de API gratuita a Remember The Milk (uso no comercial): recibirá una clave de API y un secreto compartido. 2. Introdúzcalos abajo y guarde. 3. Haga clic en «Conectar», autorice el acceso en rememberthemilk.com y vuelva: la cuenta se vincula sola en unos segundos."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.rememberthemilk.com/services/api/keys.rtm",
+          "label": {
+            "en": "Request an API key",
+            "fr": "Demander une clé d'API",
+            "de": "API-Schlüssel beantragen",
+            "es": "Solicitar una clave de API"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "api_key",
+      "type": "string",
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "e.g. 0123456789abcdef0123456789abcdef",
+        "fr": "ex. 0123456789abcdef0123456789abcdef",
+        "de": "z. B. 0123456789abcdef0123456789abcdef",
+        "es": "p. ej. 0123456789abcdef0123456789abcdef"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "shared_secret",
+      "type": "secret",
+      "label": {
+        "en": "Shared secret",
+        "fr": "Secret partagé",
+        "de": "Shared Secret",
+        "es": "Secreto compartido"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Sent with the API key by Remember The Milk.",
+        "fr": "Envoyé avec la clé d'API par Remember The Milk.",
+        "de": "Wird von Remember The Milk mit dem API-Schlüssel gesendet.",
+        "es": "Enviado por Remember The Milk junto con la clave de API."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "account",
+      "type": "account_link",
+      "label": {
+        "en": "Remember The Milk account",
+        "fr": "Compte Remember The Milk",
+        "de": "Remember The Milk-Konto",
+        "es": "Cuenta de Remember The Milk"
+      },
+      "description": {
+        "en": "Save the API key and the shared secret first.",
+        "fr": "Enregistrez d'abord la clé d'API et le secret partagé.",
+        "de": "Speichern Sie zuerst den API-Schlüssel und das Shared Secret.",
+        "es": "Guarde primero la clave de API y el secreto compartido."
+      }
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the tasks are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des tâches, en secondes (une minute minimum).",
+        "de": "Wie oft die Aufgaben gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de las tareas, en segundos (un minuto como mínimo)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +115,769 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "task_added",
+      "label": {
+        "en": "Task added",
+        "fr": "Tâche ajoutée",
+        "de": "Aufgabe hinzugefügt",
+        "es": "Tarea añadida"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A task was added in Remember The Milk (app, website, email).",
+        "fr": "Une tâche a été ajoutée dans Remember The Milk (appli, site, e-mail).",
+        "de": "Eine Aufgabe wurde in Remember The Milk angelegt (App, Website, E-Mail).",
+        "es": "Se añadió una tarea en Remember The Milk (app, web, correo)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Account",
+            "fr": "Compte",
+            "de": "Konto",
+            "es": "Cuenta"
+          }
         },
         {
-          "key": "target",
+          "key": "list",
+          "type": "string",
+          "label": {
+            "en": "List",
+            "fr": "Liste",
+            "de": "Liste",
+            "es": "Lista"
+          },
+          "description": {
+            "en": "Exact list name; empty for every list.",
+            "fr": "Nom exact de la liste ; vide pour toutes.",
+            "de": "Genauer Listenname; leer für alle Listen.",
+            "es": "Nombre exacto de la lista; vacío para todas."
+          },
+          "placeholder": {
+            "en": "e.g. Shopping",
+            "fr": "ex. Courses",
+            "de": "z. B. Einkaufen",
+            "es": "p. ej. Compras"
+          }
+        },
+        {
+          "key": "priority",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Priority",
+            "fr": "Priorité",
+            "de": "Priorität",
+            "es": "Prioridad"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "high",
+              "label": {
+                "en": "High (1)",
+                "fr": "Haute (1)",
+                "de": "Hoch (1)",
+                "es": "Alta (1)"
+              }
+            },
+            {
+              "value": "medium",
+              "label": {
+                "en": "Medium (2)",
+                "fr": "Moyenne (2)",
+                "de": "Mittel (2)",
+                "es": "Media (2)"
+              }
+            },
+            {
+              "value": "low",
+              "label": {
+                "en": "Low (3)",
+                "fr": "Basse (3)",
+                "de": "Niedrig (3)",
+                "es": "Baja (3)"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en": "None",
+                "fr": "Aucune",
+                "de": "Keine",
+                "es": "Ninguna"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Task name",
+            "fr": "Nom de la tâche",
+            "de": "Aufgabenname",
+            "es": "Nombre de la tarea"
+          }
+        },
+        {
+          "key": "list",
+          "type": "string",
+          "label": {
+            "en": "List",
+            "fr": "Liste",
+            "de": "Liste",
+            "es": "Lista"
+          }
+        },
+        {
+          "key": "priority",
+          "type": "string",
+          "label": {
+            "en": "Priority",
+            "fr": "Priorité",
+            "de": "Priorität",
+            "es": "Prioridad"
+          }
+        },
+        {
+          "key": "due",
+          "type": "string",
+          "label": {
+            "en": "Due date",
+            "fr": "Échéance",
+            "de": "Fälligkeit",
+            "es": "Vencimiento"
+          }
+        },
+        {
+          "key": "task_id",
+          "type": "string",
+          "label": {
+            "en": "Task identifier",
+            "fr": "Identifiant de la tâche",
+            "de": "Aufgaben-ID",
+            "es": "Identificador de la tarea"
+          }
+        }
+      ]
+    },
+    {
+      "key": "task_completed",
+      "label": {
+        "en": "Task completed",
+        "fr": "Tâche terminée",
+        "de": "Aufgabe erledigt",
+        "es": "Tarea completada"
+      },
+      "description": {
+        "en": "A task was completed in Remember The Milk.",
+        "fr": "Une tâche a été terminée dans Remember The Milk.",
+        "de": "Eine Aufgabe wurde in Remember The Milk erledigt.",
+        "es": "Se completó una tarea en Remember The Milk."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Account",
+            "fr": "Compte",
+            "de": "Konto",
+            "es": "Cuenta"
+          }
+        },
+        {
+          "key": "list",
+          "type": "string",
+          "label": {
+            "en": "List",
+            "fr": "Liste",
+            "de": "Liste",
+            "es": "Lista"
+          },
+          "description": {
+            "en": "Exact list name; empty for every list.",
+            "fr": "Nom exact de la liste ; vide pour toutes.",
+            "de": "Genauer Listenname; leer für alle Listen.",
+            "es": "Nombre exacto de la lista; vacío para todas."
+          },
+          "placeholder": {
+            "en": "e.g. Shopping",
+            "fr": "ex. Courses",
+            "de": "z. B. Einkaufen",
+            "es": "p. ej. Compras"
+          }
+        },
+        {
+          "key": "priority",
+          "type": "multi_select",
+          "label": {
+            "en": "Priority",
+            "fr": "Priorité",
+            "de": "Priorität",
+            "es": "Prioridad"
+          },
+          "options": [
+            {
+              "value": "high",
+              "label": {
+                "en": "High (1)",
+                "fr": "Haute (1)",
+                "de": "Hoch (1)",
+                "es": "Alta (1)"
+              }
+            },
+            {
+              "value": "medium",
+              "label": {
+                "en": "Medium (2)",
+                "fr": "Moyenne (2)",
+                "de": "Mittel (2)",
+                "es": "Media (2)"
+              }
+            },
+            {
+              "value": "low",
+              "label": {
+                "en": "Low (3)",
+                "fr": "Basse (3)",
+                "de": "Niedrig (3)",
+                "es": "Baja (3)"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en": "None",
+                "fr": "Aucune",
+                "de": "Keine",
+                "es": "Ninguna"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Task name",
+            "fr": "Nom de la tâche",
+            "de": "Aufgabenname",
+            "es": "Nombre de la tarea"
+          }
+        },
+        {
+          "key": "list",
+          "type": "string",
+          "label": {
+            "en": "List",
+            "fr": "Liste",
+            "de": "Liste",
+            "es": "Lista"
+          }
+        },
+        {
+          "key": "priority",
+          "type": "string",
+          "label": {
+            "en": "Priority",
+            "fr": "Priorité",
+            "de": "Priorität",
+            "es": "Prioridad"
+          }
+        },
+        {
+          "key": "due",
+          "type": "string",
+          "label": {
+            "en": "Due date",
+            "fr": "Échéance",
+            "de": "Fälligkeit",
+            "es": "Vencimiento"
+          }
+        },
+        {
+          "key": "task_id",
+          "type": "string",
+          "label": {
+            "en": "Task identifier",
+            "fr": "Identifiant de la tâche",
+            "de": "Aufgaben-ID",
+            "es": "Identificador de la tarea"
+          }
+        }
+      ]
+    },
+    {
+      "key": "task_due",
+      "label": {
+        "en": "Task due",
+        "fr": "Tâche à échéance",
+        "de": "Aufgabe fällig",
+        "es": "Tarea vencida"
+      },
+      "description": {
+        "en": "A task reached its due date or time.",
+        "fr": "Une tâche a atteint sa date ou son heure d'échéance.",
+        "de": "Eine Aufgabe hat ihr Fälligkeitsdatum oder ihre Uhrzeit erreicht.",
+        "es": "Una tarea alcanzó su fecha u hora de vencimiento."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Account",
+            "fr": "Compte",
+            "de": "Konto",
+            "es": "Cuenta"
+          }
+        },
+        {
+          "key": "list",
+          "type": "string",
+          "label": {
+            "en": "List",
+            "fr": "Liste",
+            "de": "Liste",
+            "es": "Lista"
+          },
+          "description": {
+            "en": "Exact list name; empty for every list.",
+            "fr": "Nom exact de la liste ; vide pour toutes.",
+            "de": "Genauer Listenname; leer für alle Listen.",
+            "es": "Nombre exacto de la lista; vacío para todas."
+          },
+          "placeholder": {
+            "en": "e.g. Shopping",
+            "fr": "ex. Courses",
+            "de": "z. B. Einkaufen",
+            "es": "p. ej. Compras"
+          }
+        },
+        {
+          "key": "priority",
+          "type": "multi_select",
+          "label": {
+            "en": "Priority",
+            "fr": "Priorité",
+            "de": "Priorität",
+            "es": "Prioridad"
+          },
+          "options": [
+            {
+              "value": "high",
+              "label": {
+                "en": "High (1)",
+                "fr": "Haute (1)",
+                "de": "Hoch (1)",
+                "es": "Alta (1)"
+              }
+            },
+            {
+              "value": "medium",
+              "label": {
+                "en": "Medium (2)",
+                "fr": "Moyenne (2)",
+                "de": "Mittel (2)",
+                "es": "Media (2)"
+              }
+            },
+            {
+              "value": "low",
+              "label": {
+                "en": "Low (3)",
+                "fr": "Basse (3)",
+                "de": "Niedrig (3)",
+                "es": "Baja (3)"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en": "None",
+                "fr": "Aucune",
+                "de": "Keine",
+                "es": "Ninguna"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Task name",
+            "fr": "Nom de la tâche",
+            "de": "Aufgabenname",
+            "es": "Nombre de la tarea"
+          }
+        },
+        {
+          "key": "list",
+          "type": "string",
+          "label": {
+            "en": "List",
+            "fr": "Liste",
+            "de": "Liste",
+            "es": "Lista"
+          }
+        },
+        {
+          "key": "priority",
+          "type": "string",
+          "label": {
+            "en": "Priority",
+            "fr": "Priorité",
+            "de": "Priorität",
+            "es": "Prioridad"
+          }
+        },
+        {
+          "key": "due",
+          "type": "string",
+          "label": {
+            "en": "Due date",
+            "fr": "Échéance",
+            "de": "Fälligkeit",
+            "es": "Vencimiento"
+          }
+        },
+        {
+          "key": "task_id",
+          "type": "string",
+          "label": {
+            "en": "Task identifier",
+            "fr": "Identifiant de la tâche",
+            "de": "Aufgaben-ID",
+            "es": "Identificador de la tarea"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "create_task",
+      "label": {
+        "en": "Add a task",
+        "fr": "Ajouter une tâche",
+        "de": "Aufgabe hinzufügen",
+        "es": "Añadir una tarea"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Adds a task (Smart Add: \"tomorrow\", \"!1\", \"#list\"), or renames the task with the same identifier.",
+        "fr": "Ajoute une tâche (Smart Add : « tomorrow », « !1 », « #liste »), ou renomme celle de même identifiant.",
+        "de": "Legt eine Aufgabe an (Smart Add: „tomorrow“, „!1“, „#Liste“) oder benennt die mit derselben Kennung um.",
+        "es": "Añade una tarea (Smart Add: «tomorrow», «!1», «#lista») o renombra la del mismo identificador."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Task",
+            "fr": "Tâche",
+            "de": "Aufgabe",
+            "es": "Tarea"
+          },
+          "required": true,
+          "placeholder": {
+            "en": "e.g. Empty the washing machine today !1",
+            "fr": "ex. Vider le lave-linge today !1",
+            "de": "z. B. Waschmaschine leeren today !1",
+            "es": "p. ej. Vaciar la lavadora today !1"
+          }
+        },
+        {
+          "key": "id",
+          "type": "string",
+          "label": {
+            "en": "Identifier",
+            "fr": "Identifiant",
+            "de": "Kennung",
+            "es": "Identificador"
+          },
+          "description": {
+            "en": "Your own id, to rename or complete this task later.",
+            "fr": "Votre identifiant, pour renommer ou terminer la tâche plus tard.",
+            "de": "Eigene Kennung, um die Aufgabe später umzubenennen oder zu erledigen.",
+            "es": "Su identificador, para renombrar o completar la tarea más tarde."
+          },
+          "placeholder": {
+            "en": "e.g. washing_machine",
+            "fr": "ex. lave_linge",
+            "de": "z. B. waschmaschine",
+            "es": "p. ej. lavadora"
+          }
+        },
+        {
+          "key": "list",
+          "type": "string",
+          "label": {
+            "en": "List",
+            "fr": "Liste",
+            "de": "Liste",
+            "es": "Lista"
+          },
+          "description": {
+            "en": "Exact list name; empty for the default list.",
+            "fr": "Nom exact de la liste ; vide pour la liste par défaut.",
+            "de": "Genauer Listenname; leer für die Standardliste.",
+            "es": "Nombre exacto de la lista; vacío para la lista predeterminada."
+          },
+          "placeholder": {
+            "en": "e.g. Shopping",
+            "fr": "ex. Courses",
+            "de": "z. B. Einkaufen",
+            "es": "p. ej. Compras"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "task_id",
+          "type": "string",
+          "label": {
+            "en": "Task identifier",
+            "fr": "Identifiant de la tâche",
+            "de": "Aufgaben-ID",
+            "es": "Identificador de la tarea"
+          }
+        },
+        {
+          "key": "task_name",
+          "type": "string",
+          "label": {
+            "en": "Task name",
+            "fr": "Nom de la tâche",
+            "de": "Aufgabenname",
+            "es": "Nombre de la tarea"
+          }
+        },
+        {
+          "key": "created",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Task created (not renamed)",
+            "fr": "Tâche créée (pas renommée)",
+            "de": "Aufgabe angelegt (nicht umbenannt)",
+            "es": "Tarea creada (no renombrada)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "complete_task",
+      "label": {
+        "en": "Complete a task",
+        "fr": "Terminer une tâche",
+        "de": "Aufgabe erledigen",
+        "es": "Completar una tarea"
+      },
+      "description": {
+        "en": "Completes the incomplete task with this identifier, or else with this name.",
+        "fr": "Termine la tâche à faire de cet identifiant, ou à défaut de ce nom.",
+        "de": "Erledigt die offene Aufgabe mit dieser Kennung oder, sonst, mit diesem Namen.",
+        "es": "Completa la tarea pendiente con este identificador o, si no, con este nombre."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "id",
+          "type": "string",
+          "label": {
+            "en": "Identifier",
+            "fr": "Identifiant",
+            "de": "Kennung",
+            "es": "Identificador"
+          },
+          "description": {
+            "en": "Identifier given when adding, or a task_id variable.",
+            "fr": "Identifiant donné à l'ajout, ou une variable task_id.",
+            "de": "Beim Anlegen vergebene Kennung oder eine task_id-Variable.",
+            "es": "Identificador dado al añadir, o una variable task_id."
+          },
+          "placeholder": {
+            "en": "e.g. washing_machine",
+            "fr": "ex. lave_linge",
+            "de": "z. B. waschmaschine",
+            "es": "p. ej. lavadora"
+          }
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Task name",
+            "fr": "Nom de la tâche",
+            "de": "Aufgabenname",
+            "es": "Nombre de la tarea"
+          },
+          "placeholder": {
+            "en": "e.g. Buy milk",
+            "fr": "ex. Acheter du lait",
+            "de": "z. B. Milch kaufen",
+            "es": "p. ej. Comprar leche"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "completed",
+          "type": "boolean",
+          "label": {
+            "en": "Task completed",
+            "fr": "Tâche terminée",
+            "de": "Aufgabe erledigt",
+            "es": "Tarea completada"
+          }
+        },
+        {
+          "key": "task_id",
+          "type": "string",
+          "label": {
+            "en": "Task identifier",
+            "fr": "Identifiant de la tâche",
+            "de": "Aufgaben-ID",
+            "es": "Identificador de la tarea"
+          }
+        },
+        {
+          "key": "task_name",
+          "type": "string",
+          "label": {
+            "en": "Task name",
+            "fr": "Nom de la tâche",
+            "de": "Aufgabenname",
+            "es": "Nombre de la tarea"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_tasks",
+      "label": {
+        "en": "Refresh the tasks",
+        "fr": "Rafraîchir les tâches",
+        "de": "Aufgaben aktualisieren",
+        "es": "Actualizar las tareas"
+      },
+      "description": {
+        "en": "Reads the tasks now and returns the counters.",
+        "fr": "Relit les tâches maintenant et renvoie les compteurs.",
+        "de": "Liest die Aufgaben sofort und liefert die Zähler.",
+        "es": "Lee las tareas ahora y devuelve los contadores."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "incomplete",
+          "type": "number",
+          "label": {
+            "en": "Incomplete tasks",
+            "fr": "Tâches à faire",
+            "de": "Offene Aufgaben",
+            "es": "Tareas pendientes"
+          }
+        },
+        {
+          "key": "due_today",
+          "type": "number",
+          "label": {
+            "en": "Tasks due today",
+            "fr": "Tâches du jour",
+            "de": "Heute fällige Aufgaben",
+            "es": "Tareas para hoy"
+          }
+        },
+        {
+          "key": "overdue",
+          "type": "number",
+          "label": {
+            "en": "Overdue tasks",
+            "fr": "Tâches en retard",
+            "de": "Überfällige Aufgaben",
+            "es": "Tareas atrasadas"
+          }
+        },
+        {
+          "key": "next_task",
+          "type": "string",
+          "label": {
+            "en": "Next task",
+            "fr": "Prochaine tâche",
+            "de": "Nächste Aufgabe",
+            "es": "Próxima tarea"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "tasks",
+      "label": {
+        "en": "Remember The Milk",
+        "fr": "Remember The Milk",
+        "de": "Remember The Milk",
+        "es": "Remember The Milk"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Counters, next tasks, and a button to add a task.",
+        "fr": "Compteurs, prochaines tâches et un bouton pour ajouter une tâche.",
+        "de": "Zähler, nächste Aufgaben und eine Schaltfläche zum Anlegen.",
+        "es": "Contadores, próximas tareas y un botón para añadir una tarea."
+      },
+      "icon": "check-square",
+      "settings": [
+        {
+          "key": "list",
+          "type": "string",
+          "label": {
+            "en": "List",
+            "fr": "Liste",
+            "de": "Liste",
+            "es": "Lista"
+          },
+          "description": {
+            "en": "Show only this list (exact name); empty for all.",
+            "fr": "N'afficher que cette liste (nom exact) ; vide pour toutes.",
+            "de": "Nur diese Liste anzeigen (genauer Name); leer für alle.",
+            "es": "Mostrar solo esta lista (nombre exacto); vacío para todas."
+          },
+          "placeholder": {
+            "en": "e.g. Shopping",
+            "fr": "ex. Courses",
+            "de": "z. B. Einkaufen",
+            "es": "p. ej. Compras"
+          },
+          "required": false
+        }
+      ],
+      "action_timeout_seconds": 30
     }
   ]
 }

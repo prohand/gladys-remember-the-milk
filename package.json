@@ -2,7 +2,7 @@
   "name": "gladys-remember-the-milk",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Remember The Milk integration for Gladys Assistant: tasks, scene triggers and actions, dashboard widget.",
   "type": "module",
   "main": "index.js",
   "scripts": {

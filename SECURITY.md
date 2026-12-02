@@ -22,6 +22,14 @@ Include, when you can:
 The fix ships as a new version of the integration, and the advisory is published
 once users can update.
 
+## Sensitive data
+
+The integration holds a Remember The Milk API key, its shared secret and the
+token of the linked account (write permission, never delete). They are stored
+in the Gladys configuration of the integration, never written to its logs, and
+only sent to `api.rememberthemilk.com` over HTTPS. A leaked token is revoked
+from the Remember The Milk settings (**Apps**).
+
 ## Scope
 
 In scope: the code of this repository and the Docker image it publishes.
