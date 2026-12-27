@@ -8,6 +8,7 @@
 // -----------------------------------------------------------------------------
 
 import { asArray } from './client.js';
+import { dateFormatter } from '../dateFormatter.js';
 
 /** RTM priorities: 1 (high) to 3 (low), 0 for none ('N' in the API). */
 export const PRIORITIES = { NONE: 0, HIGH: 1, MEDIUM: 2, LOW: 3 };
@@ -62,9 +63,9 @@ export function localDate(date, timeZone) {
   const instant = date instanceof Date ? date : new Date(date);
   let format;
   try {
-    format = new Intl.DateTimeFormat('en-CA', { timeZone, dateStyle: 'short' });
+    format = dateFormatter('en-CA', { timeZone, dateStyle: 'short' });
   } catch {
-    format = new Intl.DateTimeFormat('en-CA', { timeZone: 'UTC', dateStyle: 'short' });
+    format = dateFormatter('en-CA', { timeZone: 'UTC', dateStyle: 'short' });
   }
   return format.format(instant);
 }
